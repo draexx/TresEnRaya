@@ -2,6 +2,7 @@
 
 [![Release](https://img.shields.io/github/v/release/draexx/TresEnRaya)](https://github.com/draexx/TresEnRaya/releases)
 [![License](https://img.shields.io/github/license/draexx/TresEnRaya)](LICENSE)
+[![Tests](https://github.com/draexx/TresEnRaya/actions/workflows/tests.yml/badge.svg)](https://github.com/draexx/TresEnRaya/actions/workflows/tests.yml)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/5a4ef735f2ff46e6a4c6b4227d0c4816)](https://app.codacy.com/gh/draexx/TresEnRaya/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 
 Juego de Tres en Raya (Tic-Tac-Toe) implementado en Python, con dos interfaces: **consola** e **interfaz gráfica** (tkinter). La lógica del juego está centralizada en un único módulo compartido por ambas.
