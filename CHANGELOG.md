@@ -5,6 +5,19 @@ Todos los cambios notables de este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto adhiere a [Versionado Semántico](https://semver.org/lang/es/).
 
+## [2.1.1](https://github.com/draexx/TresEnRaya/compare/TresEnRaya-v2.1.0...TresEnRaya-v2.1.1) (2026-12-10)
+
+
+### Documentation
+
+* add release and license badges to README ([4d7e143](https://github.com/draexx/TresEnRaya/commit/4d7e143c5385bbf9e4a732271bc86c6944d03fbd))
+
+
+### Continuous Integration
+
+* allow manual dispatch of release-please workflow ([4d7e143](https://github.com/draexx/TresEnRaya/commit/4d7e143c5385bbf9e4a732271bc86c6944d03fbd))
+* run unit tests on push and pull requests ([eb0b6ec](https://github.com/draexx/TresEnRaya/commit/eb0b6ece438b41bd096c3ed0bf5a37aeb030c88e))
+
 ## [2.1.0](https://github.com/draexx/TresEnRaya/compare/TresEnRaya-v2.0.0...TresEnRaya-v2.1.0) (2026-12-10)
 
 
