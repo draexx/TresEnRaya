@@ -5,6 +5,24 @@ Todos los cambios notables de este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto adhiere a [Versionado Semántico](https://semver.org/lang/es/).
 
+## [2.1.0](https://github.com/draexx/TresEnRaya/compare/TresEnRaya-v2.0.0...TresEnRaya-v2.1.0) (2026-12-10)
+
+
+### Features
+
+* add CPU opponent with easy and hard difficulties ([9e77848](https://github.com/draexx/TresEnRaya/commit/9e77848762c0eb81e56dcec132f3517c981b1843))
+
+
+### Documentation
+
+* seed CHANGELOG.md with release history v1.0.0-v2.0.0 ([037b80c](https://github.com/draexx/TresEnRaya/commit/037b80cf2550816447685f514613319ccec67f73))
+* update README for GUI, CPU mode and project structure ([74ffd63](https://github.com/draexx/TresEnRaya/commit/74ffd63f0b9fb5b63f4f750e64596e404d7146f8))
+
+
+### Code Refactoring
+
+* extract shared game logic into logic.py ([a17d439](https://github.com/draexx/TresEnRaya/commit/a17d4392239d7916095444b97128c75c26596407))
+
 ## [2.0.0] - 2025-09-19
 
 ### Añadido
