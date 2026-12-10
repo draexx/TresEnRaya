@@ -1,3 +1,5 @@
+import random
+
 """Lógica compartida del juego Tres en Raya.
 
 Contiene las reglas del juego sin dependencia de ninguna interfaz
@@ -163,3 +165,90 @@ class Partida:
             self.jugador_actual = self.juego.cambiar_turno(self.jugador_actual)
 
         return self.estado
+
+
+class FichaCPU(Ficha):
+    """Jugador controlado por la máquina.
+
+    `dificultad="facil"` elige una casilla al azar; `"dificil"` usa
+    minimax con poda alfa-beta (juego imposible de ganar).
+    """
+
+    es_maquina = True
+
+    def __init__(self, tipo, nombre="CPU", dificultad="dificil"):
+        super().__init__(tipo, nombre)
+        self.dificultad = dificultad
+        self.rival_tipo = "O" if tipo == "X" else "X"
+
+    def elegir_movimiento(self, tablero):
+        libres = [
+            (fila, col)
+            for fila in range(3)
+            for col in range(3)
+            if tablero.movimiento_valido(fila, col)
+        ]
+        if not libres:
+            return None
+        if self.dificultad == "facil":
+            return random.choice(libres)
+        return self._mejor_movimiento(tablero, libres)
+
+    def _mejor_movimiento(self, tablero, libres):
+        mejor_score = -float("inf")
+        mejores = []
+        for fila, col in libres:
+            t = [fila_tablero[:] for fila_tablero in tablero.tablero_interno]
+            t[fila][col] = self.tipo
+            score = self._minimax(t, False, 0, -float("inf"), float("inf"))
+            if score > mejor_score:
+                mejor_score = score
+                mejores = [(fila, col)]
+            elif score == mejor_score:
+                mejores.append((fila, col))
+        return random.choice(mejores)
+
+    def _minimax(self, t, turno_cpu, profundidad, alfa, beta):
+        if self._gana(t, self.tipo):
+            return 10 - profundidad
+        if self._gana(t, self.rival_tipo):
+            return profundidad - 10
+        if self._lleno(t):
+            return 0
+
+        turno = self.tipo if turno_cpu else self.rival_tipo
+        mejor = -float("inf") if turno_cpu else float("inf")
+
+        for fila in range(3):
+            for col in range(3):
+                if t[fila][col] == " ":
+                    t[fila][col] = turno
+                    score = self._minimax(t, not turno_cpu, profundidad + 1, alfa, beta)
+                    t[fila][col] = " "
+                    if turno_cpu:
+                        mejor = max(mejor, score)
+                        alfa = max(alfa, mejor)
+                    else:
+                        mejor = min(mejor, score)
+                        beta = min(beta, mejor)
+                    if beta <= alfa:
+                        return mejor
+        return mejor
+
+    @staticmethod
+    def _gana(t, tipo):
+        for fila in t:
+            if all(s == tipo for s in fila):
+                return True
+        for col in range(3):
+            if all(t[fila][col] == tipo for fila in range(3)):
+                return True
+        if all(t[i][i] == tipo for i in range(3)):
+            return True
+        if all(t[i][2 - i] == tipo for i in range(3)):
+            return True
+        return False
+
+    @staticmethod
+    def _lleno(t):
+        return all(t[fila][col] != " " for fila in range(3) for col in range(3))

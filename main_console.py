@@ -1,6 +1,6 @@
 import os
 
-from logic import Ficha, Juego, posicion_desde_codigo
+from logic import Ficha, FichaCPU, Juego, posicion_desde_codigo
 
 # Press Mays+F10 to execute it or replace it with your code.
 # Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
@@ -25,6 +25,26 @@ def solicitar_nombres_jugadores():
     nombre_j1 = input("Ingrese el nombre para el Jugador X (o presione Enter para 'Jugador X'): ")
     nombre_j2 = input("Ingrese el nombre para el Jugador O (o presione Enter para 'Jugador O'): ")
     return nombre_j1, nombre_j2
+
+
+def solicitar_modo_juego():
+    while True:
+        opcion = input("¿Contra quién deseas jugar? [1] Otro jugador  [2] CPU: ").strip()
+        if opcion == "1":
+            return "humano"
+        if opcion == "2":
+            return "cpu"
+        print("Opción inválida. Ingresa 1 o 2.")
+
+
+def solicitar_dificultad_cpu():
+    while True:
+        opcion = input("Dificultad de la CPU [1] Fácil  [2] Difícil: ").strip()
+        if opcion == "1":
+            return "facil"
+        if opcion == "2":
+            return "dificil"
+        print("Opción inválida. Ingresa 1 o 2.")
 
 
 def solicitar_numero_partidas():
@@ -74,9 +94,17 @@ def jugar_una_partida(partida):
 # Press the green button in the gutter to run the script.
 if __name__ == '__main__':
     print("¡Bienvenido a Tres en Raya!")
-    nombre_j1, nombre_j2 = solicitar_nombres_jugadores()
+    modo = solicitar_modo_juego()
 
-    juego = Juego(Ficha("X", nombre_j1), Ficha("O", nombre_j2))
+    if modo == "cpu":
+        nombre_j1 = input("Ingrese tu nombre (o presione Enter para 'Jugador X'): ")
+        dificultad = solicitar_dificultad_cpu()
+        juego = Juego(Ficha("X", nombre_j1), FichaCPU("O", "CPU", dificultad))
+        print(f"Jugarás como X contra la CPU ({dificultad}). ¡Buena suerte!")
+    else:
+        nombre_j1, nombre_j2 = solicitar_nombres_jugadores()
+        juego = Juego(Ficha("X", nombre_j1), Ficha("O", nombre_j2))
+
     num_partidas_total = solicitar_numero_partidas()
 
     puntuacion = {juego.jugador1.nombre: 0, juego.jugador2.nombre: 0, "empates": 0}
